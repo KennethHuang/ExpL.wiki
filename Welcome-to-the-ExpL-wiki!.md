@@ -1,4 +1,3 @@
-Welcome to the ExpL wiki!
 
 ExpL (Expression Language), is a tool to parse string expression. It base on [Apache commons JEXL](http://commons.apache.org/proper/commons-jexl/) & [Apache Commons BeanUtils](http://commons.apache.org/proper/commons-beanutils/). It support nesting, function, etc.
 
