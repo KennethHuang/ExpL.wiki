@@ -7,12 +7,12 @@ ExpL (Expression Language), is a tool to parse string expression. It base on [Ap
 
 # Example
 
-`kenh.expl.Environment env = new kenh.expl.Environment();`  
-`env.setVariable("item1", "ABCDEFG");`  
-`env.setVariable("object1", new Object());`  
-`System.out.println(env.parse("{item1}"));  // ABCDEFG`  
-`System.out.println(env.parse("{object1}"));    // java.lang.Object@1c436b`  
-`System.out.println(env.parse("{item1},{object1}",true));    // [Ljava.lang.Object;@d8dc5a`  
+	kenh.expl.Environment env = new kenh.expl.Environment(); 
+	env.setVariable("item1", "ABCDEFG");
+	env.setVariable("object1", new Object());
+	System.out.println(env.parse("{item1}"));  // ABCDEFG
+	System.out.println(env.parse("{object1}"));    // java.lang.Object@1c436b
+	System.out.println(env.parse("{item1},{object1}",true));    // [Ljava.lang.Object;@d8dc5a
 
 ## Nesting
 
