@@ -1,4 +1,4 @@
-Welcome to the ExpL wiki!
+# Welcome to the ExpL wiki!
 
 ExpL (Expression Language), is a tool to parse string expression. It base on [Apache commons JEXL](http://commons.apache.org/proper/commons-jexl/) & [Apache Commons BeanUtils](http://commons.apache.org/proper/commons-beanutils/). It support nesting, function, etc.
 
@@ -17,14 +17,14 @@ Example:
 
 ***
 
-# 1. Introduce
+## 1. Introduce
 
-## Nesting
+### Nesting
 
 	System.out.println(env.parse("{{1+1}+1}"));  // 3 
 	System.out.println(env.parse("{item{1+0}}"));  // ABCDEFG 
 
-## Function
+### Function
 
 To use function, you should use #, the format is _#functionName(parameter1...parameterN)_ or _#functionName()_
 
@@ -32,7 +32,7 @@ To use function, you should use #, the format is _#functionName(parameter1...par
 
 Function can have namespace, please see the section below.
 
-## Other
+### Other
 
 env.parse(String) return an object, it's a String or a non-String object. but if you put them together, the exception will be thrown.
 
@@ -41,7 +41,7 @@ env.parse(String) return an object, it's a String or a non-String object. but if
 
 ***
 
-# 2. JEXL or BeanUtils
+## 2. JEXL or BeanUtils
 
 ExpL use JEXL and BeanUtils to parse expression. To use BeanUtils, you should put $ in front of expression.
 
@@ -55,11 +55,11 @@ Please visit homepage of JEXL & BeanUtils to learn how to write an expression.
 
 ***
 
-# 3. Define a function
+## 3. Define a function
 
 It's easy to define you own function.
 
-## Extends _kenh.expl.impl.BaseFunction_
+### Extends _kenh.expl.impl.BaseFunction_
 
 	package your.packagename;  
 	public class GetString extends kenh.expl.impl.BaseFunction { 	
@@ -80,7 +80,7 @@ If you do not use _process_ as method name, use annotation _kenh.expl.Processing
 		return "EFG";  
 	}  
 
-## Implements _kenh.expl.Function_
+### Implements _kenh.expl.Function_
 
 	package your.packagename;  
 	public class GetString extends kenh.expl.Function {  
@@ -102,7 +102,7 @@ If you do not use _process_ as method name, use annotation _kenh.expl.Processing
 		}  
 	}  
 
-## Other
+### Other
 
 The processing method can use _void_ as key word, or return null.
 
@@ -116,7 +116,7 @@ The processing method can use _void_ as key word, or return null.
 
 ***
 
-# 4. Add your own Function to ExpL
+## 4. Add your own Function to ExpL
 
 1) _kenh.expl.Environment_ has method _setFunctionPackage(String key, String funcPackage)_ and _setFunctionPackage(String key, String funcPackage)_, the key is the namespace of function.
 
@@ -133,7 +133,7 @@ The processing method can use _void_ as key word, or return null.
 
 ***
 
-# 5. The namespace of function
+## 5. The namespace of function
 
 If two function packages have function with same name, you can use namespace to specify the correct function you need.
 
@@ -144,6 +144,6 @@ If two function packages have function with same name, you can use namespace to 
 
 ***
 
-# 6. Define a parser
+## 6. Define a parser
 
 You can define your own parser, ex. XPathParser, to support XPath instead of JEXL. You can implement _kenh.expl.Parser_ or extend _kenh.expl.impl.BaseParser_.
